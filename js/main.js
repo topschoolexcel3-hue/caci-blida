@@ -1299,34 +1299,6 @@ function applyLanguage(lang) {
   });
 })();
 
-/* ---- Pop-up Affiche Formation Excel Avancé (sur l'Accueil index.html) ---- */
-(function initFormationPopup() {
-  const modal     = document.getElementById('formationPopupModal');
-  const closeBtn  = document.getElementById('formationPopupClose');
-  const cancelBtn = document.getElementById('formationPopupCancel');
-  if (!modal) return;
-
-  function closePopupAndStayOnHome() {
-    modal.classList.remove('is-open');
-  }
-
-  // "Annuler" and the "×" cross simply close the pop-up and stay on Accueil (index.html)
-  closeBtn && closeBtn.addEventListener('click', closePopupAndStayOnHome);
-  cancelBtn && cancelBtn.addEventListener('click', closePopupAndStayOnHome);
-
-  modal.addEventListener('click', (e) => {
-    if (e.target === modal) {
-      closePopupAndStayOnHome();
-    }
-  });
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && modal.classList.contains('is-open')) {
-      closePopupAndStayOnHome();
-    }
-  });
-})();
-
 /* ---- Formulaire d'Inscription Directe aux Formations ---- */
 (function initFormationRegistrationForm() {
   const form     = document.getElementById('formationRegForm');
